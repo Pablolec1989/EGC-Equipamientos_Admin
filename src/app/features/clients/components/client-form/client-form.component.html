@@ -1,0 +1,55 @@
+<h2 mat-dialog-title>{{ tituloAccion }} Cliente</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="customerForm">
+    <mat-grid-list cols="1" rowHeight="80px">
+
+      <mat-grid-tile>
+        <mat-form-field appeareance="outline">
+          <mat-label>Nombre</mat-label>
+          <input matInput autocomplete="off" formControlName="name">
+          <mat-icon matSuffix>account-box</mat-icon>
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <mat-grid-tile>
+        <mat-form-field appeareance="outline">
+          <mat-label>Apellido</mat-label>
+          <input matInput autocomplete="off" formControlName="lastName">
+          <mat-icon matSuffix>account-box</mat-icon>
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <mat-grid-tile>
+        <mat-form-field appeareance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput autocomplete="off" formControlName="email">
+          <mat-icon matSuffix>mail</mat-icon>
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <mat-grid-tile>
+        <mat-form-field appeareance="outline">
+          <mat-label>Contacto</mat-label>
+          <input matInput autocomplete="off" formControlName="phoneNumber">
+          <mat-icon matSuffix>phone</mat-icon>
+        </mat-form-field>
+      </mat-grid-tile>
+
+    <!-- Formulario ubicacion -->
+    </mat-grid-list>
+    <app-customer-location
+      [locationFormInput]="locationForm"
+      (locationCustomer)="onlocationSelected($event)">
+    </app-customer-location>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button mat-dialog-close color="warn">Cancelar</button>
+  <button mat-raised-button
+    (click)="saveEditClient()"
+    color="primary"
+    [disabled]="customerForm.invalid">{{ botonAccion }}</button>
+</mat-dialog-actions>
+

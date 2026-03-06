@@ -1,0 +1,76 @@
+<h2 mat-dialog-title>{{ tituloAccion }} Producto</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="productForm">
+    <mat-grid-list cols="1" rowHeight="80px">
+
+      <mat-grid-tile>
+        <mat-form-field appeareance="outline">
+          <mat-label>Nombre</mat-label>
+          <input matInput autocomplete="off" formControlName="name">
+          <mat-icon matSuffix>fit_screen</mat-icon>
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <mat-grid-tile>
+        <mat-form-field appeareance="outline">
+          <mat-label>Descripción</mat-label>
+          <input matInput autocomplete="off" formControlName="description">
+          <mat-icon matSuffix>notes</mat-icon>
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <mat-grid-tile>
+        <mat-form-field appeareance="outline">
+          <mat-label>Stock</mat-label>
+          <input matInput autocomplete="off" formControlName="stock" type="number">
+          <mat-icon matSuffix>edit_square</mat-icon>
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <mat-grid-tile>
+        <mat-form-field appeareance="outline">
+          <mat-label>Precio</mat-label>
+          <input matInput autocomplete="off" formControlName="price">
+          <mat-icon matSuffix>attach_money</mat-icon>
+        </mat-form-field>
+      </mat-grid-tile>
+
+        <mat-grid-tile>
+          <mat-form-field appeareance="outline">
+            <mat-label>Código EGC</mat-label>
+            <input matInput autocomplete="off" formControlName="codEGC">
+            <mat-icon matSuffix>account-box</mat-icon>
+          </mat-form-field>
+        </mat-grid-tile>
+
+        <mat-grid-tile>
+          <mat-form-field appeareance="outline">
+          <mat-label>Código de Fabricante</mat-label>
+          <input matInput autocomplete="off"
+          formControlName="codFab">
+          <mat-icon matSuffix>account-box</mat-icon>
+          </mat-form-field>
+        </mat-grid-tile>
+
+        <mat-grid-tile>
+          <mat-form-field appeareance="outline">
+          <mat-label>Nro de serie</mat-label>
+          <input matInput autocomplete="off"
+          formControlName="serialCode">
+          <mat-icon matSuffix>account-box</mat-icon>
+          </mat-form-field>
+        </mat-grid-tile>
+
+    </mat-grid-list>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button mat-dialog-close color="warn">Cancelar</button>
+
+  <button mat-raised-button
+  (click)="saveEditProduct()"
+  color="primary"
+  [disabled]="productForm.invalid">{{ botonAccion }}</button>
+</mat-dialog-actions>

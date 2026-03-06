@@ -1,0 +1,63 @@
+<mat-toolbar color="primary">
+  <mat-toolbar-row>
+
+<img src="assets/images/logo.png"
+  alt="logo"
+    style="height: 50px; margin-right: 16px;">
+
+    <h2>EGC - Administración</h2>
+
+    <button mat-icon-button (click)="sidenav.toggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+  </mat-toolbar-row>
+</mat-toolbar>
+
+<mat-sidenav-container>
+  <mat-sidenav #sidenav opened="true" mode="side" style="width: 215px;">
+    <mat-nav-list>
+
+      <mat-list-item routerLink="['/dashboard']">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <div mat-line>Dashboard</div>
+      </mat-list-item>
+
+      <mat-list-item routerLink="/pages/users">
+        <mat-icon matListItemIcon>group</mat-icon>
+        <div mat-line>Usuarios</div>
+      </mat-list-item>
+
+      <mat-list-item routerLink="/pages/clients">
+        <mat-icon matListItemIcon>group</mat-icon>
+        <div mat-line>Clientes</div>
+      </mat-list-item>
+
+      <mat-list-item routerLink="/pages/products">
+        <mat-icon matListItemIcon>collections_bookmark</mat-icon>
+        <div mat-line>Productos</div>
+      </mat-list-item>
+
+      <mat-list-item routerLink="/pages/sales">
+        <mat-icon matListItemIcon>currency_exchange</mat-icon>
+        <div mat-line>Ventas</div>
+      </mat-list-item>
+
+      <mat-list-item routerLink="/pages/sales_history">
+        <mat-icon matListItemIcon>history</mat-icon>
+        <div mat-line>Historial de ventas</div>
+      </mat-list-item>
+
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <div style="height: 90vh;">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+
+</mat-sidenav-container>
+
+
+

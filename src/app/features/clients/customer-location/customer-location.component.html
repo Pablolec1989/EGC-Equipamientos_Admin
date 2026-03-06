@@ -1,0 +1,42 @@
+<form [formGroup]="locationForm">
+  <div class="location-container">
+    <mat-form-field appearance="outline">
+      <mat-label>Dirección</mat-label>
+      <input matInput autocomplete="off" formControlName="address">
+      <mat-icon matSuffix>address</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Provincia</mat-label>
+      <mat-select formControlName="provincia">
+        <option [value]="null" disabled selected>Provincia</option>
+        @for (provincia of provincias(); track provincia.id) {
+          <mat-option [value]="provincia.id"> {{ provincia.nombre }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Departamento</mat-label>
+      <mat-select formControlName="departamento">
+        <option [value]="null" disabled selected>Departamento</option>
+        @for (departamento of departamentos(); track departamento.id) {
+          <mat-option [value]="departamento.id"> {{ departamento.nombre }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Localidad</mat-label>
+      <mat-select formControlName="localidad">
+        <option [value]="null" disabled selected>Localidad</option>
+        @for (localidad of localidades(); track localidad.id) {
+          <mat-option [value]="localidad.id"> {{ localidad.nombre }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <button (click)="emitLocation()">Definir ubicación</button>
+
+  </div>
+</form>
+

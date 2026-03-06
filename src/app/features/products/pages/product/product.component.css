@@ -1,0 +1,22 @@
+table.mat-table {
+  border-collapse: collapse;
+}
+
+table.mat-table th, 
+table.mat-table td {
+  border: 1px solid #241414; /* Color del borde */
+  padding: 8px; /* Espaciado interno */
+  
+}
+
+table.mat-table th {
+  background-color: #251f1f; /* Color de fondo del encabezado */
+}
+
+.quotationUsd {
+  color: #251f1f; /* Color del texto */
+  border: #241414;
+  font-weight: bold; /* Negrita */
+  margin: 20px 0px 0px 40px;
+  width: fit-content;
+}
